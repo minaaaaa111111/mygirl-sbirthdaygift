@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>💌 heart to heart</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Pacifico&display=swap" rel="stylesheet"/>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      background: linear-gradient(160deg, #ffe4f0 0%, #f5d0ff 60%, #d4e8ff 100%);
+      font-family: 'Nunito', sans-serif;
+      display: flex; align-items: center; justify-content: center;
+      padding: 30px 20px;
+    }
+    .stars { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+    .star { position: absolute; animation: floatStar 5s ease-in-out infinite; opacity: 0.4; }
+    @keyframes floatStar { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+    .card {
+      position: relative; z-index: 1;
+      background: rgba(255,255,255,0.82);
+      backdrop-filter: blur(14px);
+      border: 2.5px solid #f9b8d8;
+      border-radius: 28px;
+      padding: 40px 32px;
+      max-width: 420px; width: 100%;
+      box-shadow: 0 8px 40px rgba(255,150,200,0.18);
+    }
+    .top { text-align: center; margin-bottom: 28px; }
+    .icon { font-size: 2.5rem; display: block; animation: pulse 2s ease-in-out infinite; }
+    @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+    .title { font-family: 'Pacifico', cursive; font-size: 1.6rem; color: #e05fa0; margin-top: 8px; }
+    .envelope {
+      background: linear-gradient(135deg, #fff0f8, #f7eaff);
+      border: 2px solid #f9b8d8; border-radius: 18px;
+      padding: 28px 24px; margin-bottom: 24px;
+    }
+    .letter-text { font-size: 0.88rem; line-height: 1.9; color: #7a4060; white-space: pre-line; }
+    .signature { text-align: right; font-family: 'Pacifico', cursive; font-size: 1rem; color: #e05fa0; margin-top: 16px; }
+    .back-btn {
+      display: block; text-align: center; text-decoration: none;
+      background: linear-gradient(135deg, #f9b8d8, #e8b0ff);
+      color: white; font-weight: 800; font-size: 0.85rem;
+      padding: 12px 24px; border-radius: 50px;
+      transition: transform 0.15s; box-shadow: 0 4px 16px rgba(255,150,200,0.3);
+    }
+    .back-btn:hover { transform: translateY(-2px); }
+  </style>
+</head>
+<body>
+  <div class="stars" id="stars"></div>
+  <div class="card">
+    <div class="top">
+      <span class="icon">💌</span>
+      <div class="title">heart to heart</div>
+    </div>
+    <div class="envelope">
+      <div class="letter-text">اهلا رينو! (´；ω；`)
+Uhm.. احس احراج و انا جالسه اكتب حاليا
+
+اسفه ع السحبة، اتمنى الهدية تكون عجبتك!
+احس بتعاسة عشاني ما قدرت اسويها كلها بنفسي و استعنت بمساعدة..
+But at least I tried hehe
+
+حابة اقولك انو كل عام و انتي بخير و ان شاء الله السنة ذي تكون سعيدة بالنسبة لك، فعلًا الوقت يمر بسرعة.. اتذكر امس كنت اقولك هابييي بيييرثدااي ال 18 و اسوي فيديو ذكرياتنا معا (ಥ‿ಥ)
+و اليوم؟ 19! اخخخخ الايام تمر بسرعه فر
+
+Well.. I'm so happy cuz you are my friend, and I'll be always happy even tho that we don't speak too much as we used to, but I still love you tho (づ｡◕‿‿◕｡)づ
+
+I hope u liked my simple gift and I wish I can make better than this but guess I'm still learning, uhm.. ｡:ﾟ(;´∩`;)ﾟ:｡
+
+ANYWAYS.. HAPPY 19 BIRTHDAY SWEETHEART! 
+ENJOY YOUR DAYS AND KNOW THAAATT U R SPECIAL FOR ME NO MATTER WHAT !!
+I LOVE YOU SO MUCH POOKIE MORE THAN U THINK,ANDD EVERY DAY MY LOVE FOR YOU INCRESES.💗
+
+Take care my little sweete girl and remember that I'll always be here for you if u need me.🍰 </div>
+      <div class="signature">your's Mina 🎀</div>
+    </div>
+    <a class="back-btn" href="home.html">← back to home</a>
+  </div>
+  <script>
+    const starsEl = document.getElementById("stars");
+    const emojis = ["✦","✧","♡","★","·","°","💕"];
+    for (let i = 0; i < 20; i++) {
+      const s = document.createElement("div");
+      s.className = "star";
+      s.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      s.style.left = Math.random() * 100 + "%";
+      s.style.top = Math.random() * 100 + "%";
+      s.style.animationDelay = (Math.random() * 5) + "s";
+      s.style.animationDuration = (3 + Math.random() * 4) + "s";
+      s.style.fontSize = (0.7 + Math.random() * 1) + "rem";
+      s.style.opacity = "0.4";
+      starsEl.appendChild(s);
+    }
+  </script>
+<script src="music.js"></script>
+</body>
+</html>

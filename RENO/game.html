@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🐾 mini game</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Pacifico&display=swap" rel="stylesheet"/>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      background: linear-gradient(160deg, #ffe4f0 0%, #f5d0ff 60%, #d4e8ff 100%);
+      font-family: 'Nunito', sans-serif;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 20px;
+    }
+    .title { font-family: 'Pacifico', cursive; font-size: 1.6rem; color: #e05fa0; margin-bottom: 8px; text-align: center; }
+    .subtitle { font-size: 0.78rem; color: #c084b0; margin-bottom: 20px; text-align: center; }
+    #gameCanvas {
+      border: 3px solid #f9b8d8; border-radius: 18px;
+      background: linear-gradient(180deg, #fff0f8 70%, #f5e0ff 100%);
+      box-shadow: 0 8px 32px rgba(255,150,200,0.2);
+      display: block; cursor: pointer;
+    }
+    #score-display { font-size: 0.9rem; color: #c050a0; font-weight: 800; margin-top: 12px; }
+    #message {
+      display: none; text-align: center; margin-top: 20px;
+      background: rgba(255,255,255,0.85);
+      border: 2.5px solid #f9b8d8; border-radius: 20px;
+      padding: 24px 32px; max-width: 320px;
+    }
+    #message .msg-icon { font-size: 2.5rem; display: block; margin-bottom: 8px; }
+    #message .msg-text { font-family: 'Pacifico', cursive; font-size: 1.1rem; color: #e05fa0; margin-bottom: 12px; }
+    #message .msg-sub { font-size: 0.82rem; color: #c084b0; margin-bottom: 16px; }
+    #restart-btn {
+      background: linear-gradient(135deg, #f9b8d8, #e8b0ff);
+      color: white; border: none; border-radius: 50px; padding: 10px 24px;
+      font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.85rem;
+      cursor: pointer; box-shadow: 0 4px 12px rgba(255,150,200,0.3);
+    }
+    .back-btn { margin-top: 20px; text-decoration: none; font-size: 0.8rem; color: #c084b0; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="title">🐾 mini game!</div>
+  <div class="subtitle">tap or press space to jump ✦</div>
+  <canvas id="gameCanvas" width="340" height="180"></canvas>
+  <div id="score-display">score: 0</div>
+  <div id="message">
+    <span class="msg-icon">💕</span>
+    <div class="msg-text">I love you!!</div>
+    <div class="msg-sub">you did your best sweetie 🧁 <br/>just like mina did her best for you ♡</div>
+    <button id="restart-btn" onclick="restartGame()">try again ✦</button>
+  </div>
+  <a class="back-btn" href="home.html">← back to home</a>
+  <script>
+    const canvas = document.getElementById("gameCanvas");
+    const ctx = canvas.getContext("2d");
+    function drawChikawa(x, y) {
+      ctx.fillStyle = "#fff5f8";
+      ctx.beginPath(); ctx.ellipse(x, y, 18, 16, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#f9b8d8"; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.fillStyle = "#fff5f8";
+      ctx.beginPath(); ctx.ellipse(x - 11, y - 14, 6, 8, -0.3, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(x + 11, y - 14, 6, 8, 0.3, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#ffcce0";
+      ctx.beginPath(); ctx.ellipse(x - 11, y - 14, 3, 5, -0.3, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(x + 11, y - 14, 3, 5, 0.3, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#333";
+      ctx.beginPath(); ctx.arc(x - 6, y - 2, 3, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(x + 6, y - 2, 3, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "white";
+      ctx.beginPath(); ctx.arc(x - 5, y - 3, 1.2, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(x + 7, y - 3, 1.2, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#ffaacc";
+      ctx.beginPath(); ctx.arc(x, y + 2, 2, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "rgba(255,180,200,0.4)";
+      ctx.beginPath(); ctx.ellipse(x - 10, y + 4, 5, 3, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(x + 10, y + 4, 5, 3, 0, 0, Math.PI * 2); ctx.fill();
+    }
+    function drawObstacle(x) {
+      ctx.fillStyle = "#f9b8d8";
+      ctx.beginPath(); ctx.ellipse(x + 12, 145, 14, 10, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#e05fa0"; ctx.fillRect(x + 7, 145, 10, 16);
+      ctx.fillStyle = "white";
+      ctx.beginPath(); ctx.arc(x + 9, 140, 3, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(x + 16, 138, 2.5, 0, Math.PI * 2); ctx.fill();
+    }
+    function drawGround() {
+      ctx.fillStyle = "#f9d0e8"; ctx.fillRect(0, 158, 340, 3);
+      for (let i = 0; i < 340; i += 40) {
+        ctx.fillStyle = "#ffaacc"; ctx.font = "10px serif"; ctx.fillText("✿", i + (Date.now() / 20 % 40) - 20, 172);
+      }
+    }
+    let chiY = 130, velY = 0, isJumping = false, score = 0, gameOver = false, obstacles = [], frame = 0, started = false;
+    function jump() {
+      if (!started) started = true;
+      if (!isJumping && !gameOver) { velY = -9; isJumping = true; }
+    }
+    canvas.addEventListener("click", jump);
+    document.addEventListener("keydown", e => { if (e.code === "Space") { e.preventDefault(); jump(); } });
+    function restartGame() {
+      chiY = 130; velY = 0; isJumping = false; score = 0; gameOver = false; obstacles = []; frame = 0; started = false;
+      document.getElementById("message").style.display = "none";
+      document.getElementById("score-display").textContent = "score: 0";
+      loop();
+    }
+    function loop() {
+      if (gameOver) return;
+      ctx.clearRect(0, 0, 340, 180);
+      ctx.fillStyle = "rgba(249,184,216,0.15)";
+      for (let i = 0; i < 8; i++) { ctx.beginPath(); ctx.arc(30 + i * 40, 40, 4, 0, Math.PI * 2); ctx.fill(); }
+      drawGround();
+      if (started) {
+        velY += 0.5; chiY += velY;
+        if (chiY >= 130) { chiY = 130; velY = 0; isJumping = false; }
+      }
+      drawChikawa(50, chiY);
+      if (started) {
+        frame++;
+        if (frame % 90 === 0) obstacles.push({ x: 340 });
+        obstacles.forEach(ob => ob.x -= 4);
+        obstacles = obstacles.filter(ob => ob.x > -30);
+        obstacles.forEach(ob => {
+          drawObstacle(ob.x);
+          if (ob.x < 72 && ob.x > 28 && chiY > 120) {
+            gameOver = true;
+            document.getElementById("message").style.display = "block";
+          }
+        });
+        score++;
+        document.getElementById("score-display").textContent = "score: " + Math.floor(score / 5);
+      } else {
+        ctx.fillStyle = "#e05fa0"; ctx.font = "bold 13px Nunito"; ctx.textAlign = "center";
+        ctx.fillText("tap to start! ♡", 170, 90); ctx.textAlign = "left";
+        drawChikawa(50, chiY);
+      }
+      requestAnimationFrame(loop);
+    }
+    loop();
+  </script>
+<script src="music.js"></script>
+</body>
+</html>

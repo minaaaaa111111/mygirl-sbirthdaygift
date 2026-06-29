@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>✦ special for Reno ✦</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Pacifico&display=swap" rel="stylesheet"/>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ffe4f0 0%, #f5d0ff 50%, #d4e8ff 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Nunito', sans-serif;
+      overflow: hidden;
+    }
+    .stars { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+    .star { position: absolute; animation: float 4s ease-in-out infinite; opacity: 0.6; }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-15px) rotate(10deg); }
+    }
+    .card {
+      position: relative; z-index: 1;
+      background: rgba(255,255,255,0.75);
+      backdrop-filter: blur(12px);
+      border: 2.5px solid #f9b8d8;
+      border-radius: 28px;
+      padding: 48px 40px 40px;
+      width: 340px;
+      text-align: center;
+      box-shadow: 0 8px 40px rgba(255,150,200,0.18);
+    }
+    .bow { font-size: 2.2rem; display: block; margin-bottom: 4px; animation: bounce 2s ease-in-out infinite; }
+    @keyframes bounce {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+    }
+    .title { font-family: 'Pacifico', cursive; font-size: 1.5rem; color: #e05fa0; margin-bottom: 4px; }
+    .subtitle { font-size: 0.78rem; color: #c084b0; letter-spacing: 0.08em; margin-bottom: 28px; }
+    .pin-dots { display: flex; justify-content: center; gap: 12px; margin-bottom: 24px; }
+    .dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #f9b8d8; background: white; transition: background 0.2s; }
+    .dot.filled { background: #e05fa0; border-color: #e05fa0; }
+    .numpad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+    .num-btn {
+      background: linear-gradient(135deg, #fff0f7, #fce4ff);
+      border: 2px solid #f5c8e8;
+      border-radius: 14px;
+      padding: 14px 0;
+      font-family: 'Nunito', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #c050a0;
+      cursor: pointer;
+      transition: transform 0.12s;
+      box-shadow: 0 3px 0 #f5c8e8;
+    }
+    .num-btn:hover { transform: translateY(-2px); }
+    .num-btn:active { transform: translateY(1px); }
+    .zero-btn { grid-column: 2; }
+    .del-btn {
+      background: #fff0f7; border: 2px solid #f5c8e8; border-radius: 14px;
+      padding: 10px 20px; font-size: 0.8rem; font-weight: 700; color: #c084b0;
+      cursor: pointer; margin: 0 auto; display: block;
+    }
+    .msg { font-size: 0.8rem; color: #e05fa0; margin-top: 14px; min-height: 20px; font-weight: 700; }
+    .msg.error { color: #e06060; animation: shake 0.3s; }
+    .msg.success { color: #60b080; }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+    .sparkles { font-size: 0.9rem; color: #f0a0d0; margin-top: 18px; letter-spacing: 0.15em; }
+  </style>
+</head>
+<body>
+  <div class="stars" id="stars"></div>
+  <div class="card">
+    <span class="bow">🎀</span>
+    <div class="title">enter the password</div>
+    <div class="subtitle">✦ ˚ · a special gift is waiting · ˚ ✦</div>
+    <div class="pin-dots" id="dots">
+      <div class="dot" id="d0"></div>
+      <div class="dot" id="d1"></div>
+      <div class="dot" id="d2"></div>
+      <div class="dot" id="d3"></div>
+    </div>
+    <div class="numpad">
+      <button class="num-btn" onclick="press('1')">1</button>
+      <button class="num-btn" onclick="press('2')">2</button>
+      <button class="num-btn" onclick="press('3')">3</button>
+      <button class="num-btn" onclick="press('4')">4</button>
+      <button class="num-btn" onclick="press('5')">5</button>
+      <button class="num-btn" onclick="press('6')">6</button>
+      <button class="num-btn" onclick="press('7')">7</button>
+      <button class="num-btn" onclick="press('8')">8</button>
+      <button class="num-btn" onclick="press('9')">9</button>
+      <button class="num-btn zero-btn" onclick="press('0')">0</button>
+    </div>
+    <button class="del-btn" onclick="del()">⌫ delete</button>
+    <div class="msg" id="msg"></div>
+    <div class="sparkles">✧ ♡ ✧ ♡ ✧</div>
+  </div>
+  <script>
+    const PASSWORD = "0905";
+    let input = "";
+    function press(n) {
+      if (input.length >= 4) return;
+      input += n;
+      updateDots();
+      if (input.length === 4) check();
+    }
+    function del() {
+      input = input.slice(0, -1);
+      updateDots();
+      document.getElementById("msg").textContent = "";
+      document.getElementById("msg").className = "msg";
+    }
+    function updateDots() {
+      for (let i = 0; i < 4; i++) {
+        document.getElementById("d" + i).classList.toggle("filled", i < input.length);
+      }
+    }
+    function check() {
+      const msg = document.getElementById("msg");
+      if (input === PASSWORD) {
+        msg.textContent = "✦ welcome! ✦";
+        msg.className = "msg success";
+        setTimeout(() => { window.location.href = "home.html"; }, 1200);
+      } else {
+        msg.textContent = "wrong password! try again ♡";
+        msg.className = "msg error";
+        setTimeout(() => {
+          input = "";
+          updateDots();
+          msg.textContent = "";
+          msg.className = "msg";
+        }, 1200);
+      }
+    }
+    const starsEl = document.getElementById("stars");
+    const emojis = ["✦","✧","♡","★","☆","·","°"];
+    for (let i = 0; i < 22; i++) {
+      const s = document.createElement("div");
+      s.className = "star";
+      s.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      s.style.left = Math.random() * 100 + "%";
+      s.style.top = Math.random() * 100 + "%";
+      s.style.animationDelay = (Math.random() * 4) + "s";
+      s.style.animationDuration = (3 + Math.random() * 3) + "s";
+      s.style.fontSize = (0.8 + Math.random() * 1) + "rem";
+      starsEl.appendChild(s);
+    }
+  </script>
+<script src="music.js"></script>
+</body>
+</html>

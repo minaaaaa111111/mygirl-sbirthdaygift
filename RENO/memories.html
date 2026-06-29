@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>📸 memory book</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Pacifico&display=swap" rel="stylesheet"/>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      background: linear-gradient(160deg, #ffe4f0 0%, #f5d0ff 60%, #d4e8ff 100%);
+      font-family: 'Nunito', sans-serif;
+      padding: 30px 20px 60px;
+    }
+    .stars { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+    .star { position: absolute; animation: floatStar 5s ease-in-out infinite; opacity: 0.4; }
+    @keyframes floatStar { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+
+    .wrapper { position: relative; z-index: 1; max-width: 420px; margin: 0 auto; }
+
+    .header { text-align: center; margin-bottom: 28px; }
+    .bow { font-size: 2rem; display: block; animation: bounce 2s ease-in-out infinite; }
+    @keyframes bounce { 0%,100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+    .title { font-family: 'Pacifico', cursive; font-size: 1.7rem; color: #e05fa0; margin-top: 6px; }
+    .subtitle { font-size: 0.75rem; color: #c084b0; margin-top: 4px; }
+
+    .memories-grid { display: flex; flex-direction: column; gap: 20px; }
+
+    .memory-card {
+      background: rgba(255,255,255,0.82);
+      border: 2.5px solid #f9b8d8;
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 4px 20px rgba(255,150,200,0.12);
+    }
+    .photo-placeholder {
+      width: 100%; aspect-ratio: 4/3;
+      border-radius: 14px;
+      border: 2px dashed #f9b8d8;
+      background: linear-gradient(135deg, #fff0f8, #f7eaff);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 6px; margin-bottom: 12px; overflow: hidden;
+    }
+    .photo-placeholder img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
+    .ph-icon { font-size: 1.8rem; }
+    .ph-text { font-size: 0.72rem; color: #d4a0c0; text-align: center; }
+
+    .memory-caption {
+      font-size: 0.82rem;
+      color: #7a4060;
+      line-height: 1.6;
+      text-align: center;
+    }
+    .memory-date {
+      font-size: 0.7rem;
+      color: #d4a0c0;
+      text-align: center;
+      margin-top: 4px;
+    }
+    .sticker { font-size: 1.2rem; display: block; text-align: center; margin-top: 6px; }
+
+    .back-btn {
+      display: block; text-align: center; text-decoration: none;
+      background: linear-gradient(135deg, #f9b8d8, #e8b0ff);
+      color: white; font-weight: 800; font-size: 0.85rem;
+      padding: 12px 24px; border-radius: 50px; margin-top: 28px;
+      box-shadow: 0 4px 16px rgba(255,150,200,0.3);
+      transition: transform 0.15s;
+    }
+    .back-btn:hover { transform: translateY(-2px); }
+  </style>
+</head>
+<body>
+  <div class="stars" id="stars"></div>
+  <div class="wrapper">
+    <div class="header">
+      <span class="bow">📸</span>
+      <div class="title">memory book</div>
+      <div class="subtitle">✦ our little moments together ✦</div>
+    </div>
+
+    <div class="memories-grid">
+
+      <div class="memory-card">
+        <div class="photo-placeholder">
+       <img src="photo1.jpg"/>
+          <span class="ph-icon">(✿ᴗ͈ˬᴗ͈)⁾⁾</span>
+          <span class="ph-text">two cuta kawai niga chilling<br/>photo1.jpg</span>
+        </div>
+        <div class="memory-caption">TWO CUTIE KAWAII NIGA CHILING HEHEH 🍰🤍</div>
+        <div class="memory-date">📅 2024/06/11</div>
+        <span class="sticker">💕</span>
+      </div>
+
+      <div class="memory-card">
+        <div class="photo-placeholder">
+          <img src="photo2.jpg"/>
+          <span class="ph-icon">(⸝⸝๑﹏๑⸝⸝)</span>
+          <span class="ph-text">حطي صورة هنا<br/>photo2.jpg</span>
+        </div>
+        <div class="memory-caption">look at those HOT DIVA HELL YEAAHH 🔥🤟🏽</div>
+        <div class="memory-date">📅 2024/06/11</div>
+        <span class="sticker">🌙</span>
+      </div>
+
+      <div class="memory-card">
+        <div class="photo-placeholder">
+          <img src="photo3.jpg"/>
+          <span class="ph-icon">໒꒰՞ ܸ. .ܸ՞꒱ა</span>
+          <span class="ph-text">حطي صورة هنا<br/>photo3.jpg</span>
+        </div>
+        <div class="memory-caption">Moon is pretty..isn't it? ✦</div>
+        <div class="memory-date">📅 2024/09/20</div>
+        <span class="sticker">⭐</span>
+      </div>
+
+      <div class="memory-card">
+        <div class="photo-placeholder">
+          <img src="photo4.jpg"/>
+          <span class="ph-icon">₍₍⚞(˶>ᗜ<˶)⚟⁾⁾</span>
+          <span class="ph-text">حطي صورة هنا<br/>photo4.jpg</span>
+        </div>
+        <div class="memory-caption">صورة بعنوان:اعاقة راسية LOLLLL ✦</div>
+        <div class="memory-date">📅 2024/12/31</div>
+        <span class="sticker">😭</span>
+      </div>
+    </div>
+
+    <div class="memory-card">
+        <div class="photo-placeholder">
+          <img src="photo5.jpg"/>
+          <span class="ph-icon">૮◞ ‸ ◟ ა</span>
+          <span class="ph-text">حطي صورة هنا<br/>photo5.jpg</span>
+        </div>
+        <div class="memory-caption">idc how long it takes..✦</div>
+        <div class="memory-date">📅 2025/08/26</div>
+        <span class="sticker">🎵</span>
+      </div>
+  
+      <div class="memory-card">
+        <div class="photo-placeholder">
+          <img src="photo6.jpg"/>
+          <span class="ph-icon">(♡ˊ͈ ꒳ ˋ͈)</span>
+          <span class="ph-text">حطي صورة هنا<br/>photo6.jpg</span>
+        </div>
+        <div class="memory-caption">the BEST hug EVER ✦</div>
+        <div class="memory-date">📅 2026/01/01</div>
+        <span class="sticker">🍥</span>
+      </div>
+  </div>
+    <a class="back-btn" href="home.html">← back to home</a>
+  </div>
+
+  <script>
+    const starsEl = document.getElementById("stars");
+    const emojis = ["✦","✧","♡","★","·","°"];
+    for (let i = 0; i < 20; i++) {
+      const s = document.createElement("div");
+      s.className = "star";
+      s.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      s.style.left = Math.random() * 100 + "%";
+      s.style.top = Math.random() * 100 + "%";
+      s.style.animationDelay = (Math.random() * 5) + "s";
+      s.style.animationDuration = (3 + Math.random() * 4) + "s";
+      s.style.fontSize = (0.7 + Math.random() * 1) + "rem";
+      s.style.opacity = "0.35";
+      starsEl.appendChild(s);
+    }
+  </script>
+<script src="music.js"></script>
+</body>
+</html>
